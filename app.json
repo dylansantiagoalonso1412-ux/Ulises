@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Garifeld",
-    "slug": "Garifeld",
+    "name": "Ulises",
+    "slug": "Ulises",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "garifeld",
+    "scheme": "ulises",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {

@@ -1,8 +1,7 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -10,14 +9,86 @@ import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Fonts } from '@/constants/theme';
 
 export default function TabTwoScreen() {
+  const router = useRouter();
+
+  const consultas = [
+    {
+      id: 1,
+      title: 'Aerolíneas activas',
+      description: 'Listar aerolíneas activas del sistema de vuelos',
+      icon: 'airplane' as const,
+      screen: '/aerolineas-activas'
+    },
+    {
+      id: 2,
+      title: 'Vuelos por aerolínea',
+      description: 'Consultar vuelos registrados de una aerolínea',
+      icon: 'airplane.circle' as const,
+      screen: '/vuelos-aerolinea'
+    },
+    {
+      id: 3,
+      title: 'Vuelos por origen y destino',
+      description: 'Mostrar vuelos de un origen a un destino específico',
+      icon: 'location' as const,
+      screen: '/vuelos-origen-destino'
+    },
+    {
+      id: 4,
+      title: 'Vuelos retrasados',
+      description: 'Ver vuelos cuyo estado es retrasado',
+      icon: 'clock.badge.exclamationmark' as const,
+      screen: '/vuelos-retrasados'
+    },
+    {
+      id: 5,
+      title: 'Reservaciones por vuelo',
+      description: 'Consultar reservaciones de un vuelo específico',
+      icon: 'list.bullet.rectangle' as const,
+      screen: '/reservaciones-vuelo'
+    },
+    {
+      id: 6,
+      title: 'Reservaciones por pasajero',
+      description: 'Listar reservaciones asociadas a un pasajero',
+      icon: 'person.crop.rectangle' as const,
+      screen: '/reservaciones-pasajero'
+    },
+    {
+      id: 7,
+      title: 'Reservaciones confirmadas',
+      description: 'Contar reservaciones confirmadas en el sistema',
+      icon: 'checkmark.circle' as const,
+      screen: '/reservaciones-confirmadas'
+    },
+    {
+      id: 8,
+      title: 'Vuelos con reservaciones',
+      description: 'Mostrar vuelos junto con sus reservaciones',
+      icon: 'tray.full' as const,
+      screen: '/vuelos-con-reservaciones'
+    },
+    {
+      id: 9,
+      title: 'Mi ubicación',
+      description: 'Ver tu ubicación actual y abrirla en Google Maps',
+      icon: 'location' as const,
+      screen: '/ubicacion'
+    }
+  ];
+
+  const handlePress = (screen: string) => {
+    router.push(screen as any);
+  };
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#e0f2fe', dark: '#0f172a' }}
       headerImage={
         <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
+          size={260}
+          color="#38bdf8"
+          name="airplane.circle"
           style={styles.headerImage}
         />
       }>
@@ -27,86 +98,109 @@ export default function TabTwoScreen() {
           style={{
             fontFamily: Fonts.rounded,
           }}>
-          Explore
+          Consultas del Sistema de Vuelos
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
+      
+      <ThemedText style={styles.subtitle}>
+        Selecciona una consulta para explorar aerolíneas, vuelos y reservaciones
+      </ThemedText>
+
+      <ScrollView style={styles.container}>
+        {consultas.map((consulta) => (
+          <TouchableOpacity
+            key={consulta.id}
+            style={styles.card}
+            onPress={() => handlePress(consulta.screen)}
+            activeOpacity={0.7}
+          >
+            <ThemedView style={styles.cardHeader}>
+              <IconSymbol
+                name={consulta.icon}
+                size={24}
+                color="#007AFF"
+                style={styles.icon}
+              />
+              <ThemedText type="subtitle" style={styles.cardTitle}>
+                {consulta.title}
+              </ThemedText>
+            </ThemedView>
+            <ThemedText style={styles.cardDescription}>
+              {consulta.description}
             </ThemedText>
-          ),
-        })}
-      </Collapsible>
+            <ThemedView style={styles.cardFooter}>
+              <ThemedText style={styles.arrowText}>→</ThemedText>
+            </ThemedView>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
+    color: '#38bdf8',
+    bottom: -60,
+    left: -20,
     position: 'absolute',
   },
   titleContainer: {
     flexDirection: 'row',
     gap: 8,
+  },
+  subtitle: {
+    fontSize: 16,
+    opacity: 0.8,
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#f1f5f9',
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginVertical: 8,
+    marginHorizontal: 16,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    flexDirection: 'row',
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  icon: {
+    marginRight: 12,
+  },
+  cardTitle: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  cardDescription: {
+    fontSize: 12,
+    opacity: 0.7,
+    lineHeight: 18,
+  },
+  cardFooter: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  arrowText: {
+    fontSize: 20,
+    color: '#0f766e',
+    fontWeight: 'bold',
   },
 });
